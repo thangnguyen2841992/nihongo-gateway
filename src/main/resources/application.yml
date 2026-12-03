@@ -58,6 +58,13 @@ spring:
                 response-timeout: 70000
               predicates:
                 - Path=/api/nihongo-user/japanese
+            # Recounting every learner's lesson completions reads all quiz results: allow it more than 15 s.
+            - id: lesson-completion-recount
+              uri: lb://nihongo-user-service
+              metadata:
+                response-timeout: 300000
+              predicates:
+                - Path=/api/nihongo-user/admin/lesson-completions/recount
             - id: wallet-websocket
               uri: lb:ws://nihongo-user-service
               predicates:
