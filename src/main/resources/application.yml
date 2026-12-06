@@ -58,6 +58,13 @@ spring:
                 response-timeout: 70000
               predicates:
                 - Path=/api/nihongo-user/japanese
+            # AI conversation and writing feedback wait on Gemini (45 s per call, plus retries): allow them as long as the AI lookup.
+            - id: ai-practice
+              uri: lb://nihongo-user-service
+              metadata:
+                response-timeout: 70000
+              predicates:
+                - Path=/api/nihongo-user/courses/*/ai-conversation/**,/api/nihongo-user/courses/*/writing/**
             # Recounting every learner's lesson completions reads all quiz results: allow it more than 15 s.
             - id: lesson-completion-recount
               uri: lb://nihongo-user-service
